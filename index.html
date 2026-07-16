@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zarqa Solutions | Dubai, UAE</title>
+    <style>
+        /* Base Reset & Variables */
+        :root {
+            --primary: #0f172a; /* Sleek Dark Slate */
+            --shipping-color: #2563eb; /* Royal Sea Blue */
+            --pro-color: #0d9488; /* Professional Emerald Teal */
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Container helper */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 1. HERO SPLIT SCREEN GATEWAY */
+        .split-gateway {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .gateway-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            color: #ffffff;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            text-decoration: none;
+        }
+
+        /* Shipping Side Stylings (Overlay + Background Image) */
+        .side-shipping {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(37, 99, 235, 0.85)), 
+                        url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        /* PRO Side Stylings (Overlay + Background Image) */
+        .side-pro {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(13, 148, 136, 0.85)), 
+                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        /* Hover Zoom Effect */
+        .gateway-side:hover {
+            flex: 1.25;
+        }
+
+        .gateway-side h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        .gateway-side p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 450px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .gate-btn {
+            background: #ffffff;
+            color: var(--primary);
+            padding: 14px 35px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+        }
+
+        .gateway-side:hover .gate-btn {
+            transform: scale(1.08);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.35);
+        }
+
+        /* 2. SECTION GENERAL STYLINGS */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Services Checklist Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Background variations */
+        #shipping-sector {
+            background-color: #f1f5f9;
+        }
+        
+        #pro-sector {
+            background-color: #ffffff;
+        }
+
+        /* Lead Call to Action */
+        .cta-container {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 60px 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.3);
+        }
+
+        .cta-container h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .cta-container p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 40px;
+            border-radius: 12px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 3. MEET THE FOUNDERS SECTION */
+        #founders {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .founder-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+
+        .profile-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #ffffff;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .founder-card .role {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Footer Stylings */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 50px 0;
+            font-size: 0.95rem;
+            border-top: 1px solid #334155;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive UI Breakpoints */
+        @media (max-width: 768px) {
+            .split-gateway {
+                flex-direction: column;
+                height: auto;
+            }
+            .gateway-side {
+                padding: 100px 20px;
+                height: 50vh;
+            }
+            .gateway-side h1 {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 80px 0;
+            }
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: INTERACTIVE SPLIT SCREEN GATEWAY -->
+    <div class="split-gateway">
+        <!-- Zarqa Shipping Side -->
+        <a href="#shipping-sector" class="gateway-side side-shipping">
+            <h1>Zarqa Shipping</h1>
+            <p>Reliable customs clearance, document preparation, and seamless cargo forwarding through major UAE ports.</p>
+            <div class="gate-btn" style="color: var(--shipping-color);">Enter Shipping Portal</div>
+        </a>
+
+        <!-- Zarqa PRO Side -->
+        <a href="#pro-sector" class="gateway-side side-pro">
+            <h1>Zarqa PRO</h1>
+            <p>Fast corporate document clearing, licensing, labor processing, and local ministry relationships.</p>
+            <div class="gate-btn" style="color: var(--pro-color);">Enter PRO Portal</div>
+        </a>
+    </div>
+
+    <!-- SECTION 2: ZARQA SHIPPING SERVICES -->
+    <section id="shipping-sector">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge" style="background-color: var(--shipping-color);">Customs & Port Logistics</span>
+                <h2>Zarqa Shipping Services</h2>
+                <p style="color: var(--text-light); max-width: 650px; margin: 0 auto; font-size: 1.1rem;">We help businesses accelerate imports and exports. Our hands-on team navigates port regulations, files customs submissions, and handles cargo clearance across the UAE.</p>
+            </div>
+
+            <div class="service-grid">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="icon-box">⚓</div>
+                    <h3>Customs Code Registration</h3>
+                    <p>Filing and registration of company trade profiles with Dubai Customs (or local municipal customs) to generate and renew your unique importer/exporter Mirsal Code.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="icon-box">📄</div>
+                    <h3>Document Preparation</h3>
+                    <p>Structuring and verifying transport bills of lading, airway bills, itemized commercial invoices, packing lists, and official certificates of origin.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="icon-box">🏗️</div>
+                    <h3>Port Clearance</h3>
+                    <p>Coordinating directly at sea ports, airports, and dry borders to oversee inspections, duty settlement, and secure rapid cargo release.</p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-container" style="border-top: 5px solid var(--shipping-color);">
+                <h3>Have cargo arriving or departing the UAE?</h3>
+                <p>Send us your shipment details, and the Zarqa Shipping team will oversee the entire customs clearance lifecycle.</p>
+                <a href="mailto:shipping@zarqasolutions.ae" class="cta-btn" style="background-color: var(--shipping-color);">Contact Zarqa Shipping</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ZARQA PRO SERVICES -->
+    <section id="pro-sector">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge" style="background-color: var(--pro-color);">Corporate Government Clearing</span>
+                <h2>Zarqa PRO Services</h2>
+                <p style="color: var(--text-light); max-width: 650px; margin: 0 auto; font-size: 1.1rem;">Skip the legal complexity. We handle corporate setups, document attestations, visa routing, and ongoing government liaison services so you can focus on scale.</p>
+            </div>
+
+            <div class="service-grid">
+                <!-- Card 1 -->
+                <div class="service-card">
+                    <div class="icon-box">🏢</div>
+                    <h3>Business Registration</h3>
+                    <p>Navigating the Department of Economy and Tourism (DET) and Free Zone Authorities to setup trade licenses, reserve names, and draft MOAs.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card">
+                    <div class="icon-box">🪪</div>
+                    <h3>Immigration & Visas</h3>
+                    <p>Managing the complete process for investor, partner, and employee visas, including medical scheduling, biometric booking, and Emirates ID printing.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card">
+                    <div class="icon-box">📜</div>
+                    <h3>Document Attestation</h3>
+                    <p>Ensuring absolute legal compliance through official Ministry of Foreign Affairs (MOFA) attestations, civil court filings, and embassy certifications.</p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-container" style="border-top: 5px solid var(--pro-color);">
+                <h3>Need government paperwork sorted?</h3>
+                <p>We work directly with local UAE ministries, labor offices, and economic departments to process your approvals.</p>
+                <a href="mailto:pro@zarqasolutions.ae" class="cta-btn" style="background-color: var(--pro-color);">Contact Zarqa PRO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MEET THE PARTNERS -->
+    <section id="founders">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet the Founders</h2>
+                <p style="color: var(--text-light); font-size: 1.1rem;">Two partners driving specialized operational channels at Zarqa.</p>
+            </div>
+            
+            <div class="founders-grid">
+                <!-- Partner 1 -->
+                <div class="founder-card">
+                    <div class="profile-icon" style="background-color: var(--shipping-color);">🚢</div>
+                    <h3>[Your Name]</h3>
+                    <div class="role" style="color: var(--shipping-color);">Managing Partner, Zarqa Shipping</div>
+                    <p style="color: var(--text-light);">Directs all port operations, customs portal (Mirsal) communications, compliance checks, and client logistics strategies.</p>
+                </div>
+                <!-- Partner 2 -->
+                <div class="founder-card">
+                    <div class="profile-icon" style="background-color: var(--pro-color);">💼</div>
+                    <h3>[Friend's Name]</h3>
+                    <div class="role" style="color: var(--pro-color);">Managing Partner, Zarqa PRO Services</div>
+                    <p style="color: var(--text-light);">Directs ministry liaisons, residency visa processes, commercial licensing parameters, and corporate setup execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Zarqa Solutions. All Rights Reserved.</p>
+            <p style="font-size: 0.85rem; color: #64748b;">Providing expert freelance Logistics & Corporate Clearing Services in Dubai and across the UAE.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
