@@ -13,6 +13,7 @@
             --bg-light: #f8fafc;
             --text-dark: #1e293b;
             --text-light: #64748b;
+            --whatsapp-color: #25d366; /* Official WhatsApp Green */
         }
 
         * {
@@ -61,13 +62,13 @@
         /* Shipping Side Stylings (Overlay + Background Image) */
         .side-shipping {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(37, 99, 235, 0.85)), 
-                        url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
         }
 
         /* PRO Side Stylings (Overlay + Background Image) */
         .side-pro {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(13, 148, 136, 0.85)), 
-                        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
         }
 
         /* Hover Zoom Effect */
@@ -178,6 +179,42 @@
             line-height: 1.6;
         }
 
+        /* Contact Details Styling inside CTA */
+        .cta-contact-info {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .cta-contact-info a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+            transition: opacity 0.2s;
+        }
+
+        .cta-contact-info a:hover {
+            opacity: 0.8;
+        }
+
+        /* WhatsApp Button styling inside CTA */
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+            color: var(--whatsapp-color) !important;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border: none !important;
+        }
+
+        .whatsapp-link:hover {
+            opacity: 0.9;
+            text-decoration: underline !important;
+        }
+
         /* Background variations */
         #shipping-sector {
             background-color: #f1f5f9;
@@ -216,7 +253,7 @@
 
         .cta-btn {
             display: inline-block;
-            margin-top: 30px;
+            margin-top: 25px;
             padding: 14px 40px;
             border-radius: 12px;
             color: #ffffff;
@@ -324,7 +361,12 @@
             <div class="cta-container" style="border-top: 5px solid var(--shipping-color);">
                 <h3>Have cargo arriving or departing the UAE?</h3>
                 <p>Send us your shipment details, and the Zarqa Shipping team will oversee the entire customs clearance lifecycle.</p>
-                <a href="mailto:shipping@zarqasolutions.ae" class="cta-btn" style="background-color: var(--shipping-color);">Contact Zarqa Shipping</a>
+                <div class="cta-contact-info">
+                    Call Shipping Team: <a href="tel:+971557159767">+971 55 715 9767</a>
+                    <br>
+                    <a href="https://wa.me/971557159767" target="_blank" class="whatsapp-link">💬 Chat on WhatsApp</a>
+                </div>
+                <a href="mailto:care.jafops@outlook.com" class="cta-btn" style="background-color: var(--shipping-color);">Contact Zarqa Shipping</a>
             </div>
         </div>
     </section>
@@ -363,7 +405,12 @@
             <div class="cta-container" style="border-top: 5px solid var(--pro-color);">
                 <h3>Need government paperwork sorted?</h3>
                 <p>We work directly with local UAE ministries, labor offices, and economic departments to process your approvals.</p>
-                <a href="mailto:pro@zarqasolutions.ae" class="cta-btn" style="background-color: var(--pro-color);">Contact Zarqa PRO</a>
+                <div class="cta-contact-info">
+                    Call PRO Team: <a href="tel:+971551588962">+971 55 158 8962</a>
+                    <br>
+                    <a href="https://wa.me/971551588962" target="_blank" class="whatsapp-link">💬 Chat on WhatsApp</a>
+                </div>
+                <a href="mailto:care.jafops@outlook.com" class="cta-btn" style="background-color: var(--pro-color);">Contact Zarqa PRO</a>
             </div>
         </div>
     </section>
@@ -372,6 +419,7 @@
     <footer>
         <div class="container">
             <p>&copy; 2026 Zarqa Solutions. All Rights Reserved.</p>
+            <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 5px;">Email: <a href="mailto:care.jafops@outlook.com" style="color: #94a3b8; text-decoration: none; font-weight: bold;">care.jafops@outlook.com</a></p>
             <p style="font-size: 0.85rem; color: #64748b;">Providing expert freelance Logistics & Corporate Clearing Services in Dubai and across the UAE.</p>
         </div>
     </footer>
